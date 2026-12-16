@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estudio Advisors | Valuación Legal, Pericias y Gestión de Riesgos</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Montserrat e Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome para iconografía limpia -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#090D2B',
+              900: '#0D133D',
+              850: '#11184A',
+              800: '#161F5B',
+              700: '#1E2A75',
+            },
+            skybrand: {
+              300: '#9AD4F5',
+              400: '#7CC2EE',
+              500: '#6BB8E8',
+              600: '#5BA8DC',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Montserrat', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Patrón sutil de puntos y retícula técnica como en la portada oficial */
+    .bg-advisors-pattern {
+      background-color: #0D133D;
+      background-image:
+        radial-gradient(rgba(107, 184, 232, 0.14) 1px, transparent 1px),
+        radial-gradient(circle at 85% 15%, rgba(91, 168, 220, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(30, 42, 117, 0.45) 0%, transparent 50%);
+      background-size: 24px 24px, 100% 100%, 100% 100%;
+    }
+    .glass-card {
+      background: rgba(22, 31, 91, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(107, 184, 232, 0.25);
+    }
+    .tab-active {
+      background-color: #6BB8E8;
+      color: #090D2B;
+      border-color: #85C9F2;
+      box-shadow: 0 8px 20px -4px rgba(107, 184, 232, 0.4);
+    }
+    .tab-inactive {
+      background-color: rgba(22, 31, 91, 0.7);
+      color: #E2E8F0;
+      border-color: rgba(107, 184, 232, 0.22);
+    }
+    .tab-inactive:hover {
+      background-color: rgba(30, 42, 117, 0.9);
+      border-color: rgba(107, 184, 232, 0.5);
+    }
+    .checklist-item input:checked + span {
+      text-decoration: line-through;
+      color: #94A3B8;
+    }
+  </style>
+</head>
+<body class="bg-navy-900 text-white font-sans antialiased selection:bg-skybrand-500 selection:text-navy-950">
+
+  <!-- NAVEGACIÓN SUPERIOR FIJA -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-navy-950/90 backdrop-blur-md border-b border-skybrand-500/20">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+      <!-- Marca + Logo SVG -->
+      <a href="#inicio" class="flex items-center gap-2.5 group">
+        <svg class="w-9 h-9 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Estudio Advisors">
+          <circle cx="52" cy="52" r="36" fill="#FFFFFF" stroke="#E2E5EA" stroke-width="9"/>
+          <path d="M79 79L104 104" stroke="#E2E5EA" stroke-width="13" stroke-linecap="round"/>
+          <path d="M51.5 27C49.5 27 48.2 28.2 47.4 30.3L33.5 68.5H42.8L46.4 58.2H60.2L63.8 68.5H73.2L58.6 29.8C57.7 27.6 56.2 27 53.8 27H51.5ZM48.8 51.2L53.4 37.8L58.1 51.2H48.8Z" fill="#5BA8DC"/>
+          <path d="M44.5 53.5C49.5 50.8 55.5 50.5 61.5 53.5L59.5 58.2C54.8 56.2 49.8 56.3 45.8 58.2L44.5 53.5Z" fill="#5BA8DC"/>
+        </svg>
+        <div class="leading-none">
+          <span class="font-display font-extrabold text-sm sm:text-base tracking-wide text-white">ESTUDIO</span>
+          <span class="font-display font-extrabold text-sm sm:text-base tracking-wide text-skybrand-400"> ADVISORS</span>
+          <p class="text-[10px] text-slate-300 tracking-wider uppercase mt-0.5 hidden sm:block">Pericias · Valuación · Riesgos</p>
+        </div>
+      </a>
+
+      <!-- Enlaces Desktop -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-200">
+        <a href="#perfiles" class="hover:text-skybrand-400 transition">Servicios por Perfil</a>
+        <a href="#protocolo" class="hover:text-skybrand-400 transition">Protocolo Siniestro</a>
+        <a href="#evaluador" class="hover:text-skybrand-400 transition">Evaluador Online</a>
+        <a href="#contacto" class="hover:text-skybrand-400 transition">Contacto</a>
+      </nav>
+
+      <!-- Botón Acción Rápida -->
+      <div class="flex items-center gap-2">
+        <a href="#protocolo" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-400/30 hover:bg-amber-500/25 transition">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <span>Urgencia Flota</span>
+        </a>
+        <a href="https://wa.me/543812007400?text=Hola%20Estudio%20Advisors,%20quisiera%20hacer%20una%20consulta%20t%C3%A9cnica." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-skybrand-500 text-navy-950 hover:bg-skybrand-400 transition shadow-md">
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECCIÓN HERO (PORTADA OFICIAL) -->
+  <section id="inicio" class="bg-advisors-pattern pt-24 pb-14 sm:pt-32 sm:pb-20 px-4 border-b border-skybrand-500/20">
+    <div class="max-w-4xl mx-auto text-center">
+      <!-- Logo Vectorial Principal -->
+      <div class="inline-flex flex-col items-center mb-5">
+        <svg class="w-24 h-24 sm:w-28 sm:h-28 drop-shadow-[0_10px_25px_rgba(91,168,220,0.3)]" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Emblema Estudio Advisors">
+          <circle cx="52" cy="52" r="37" fill="#FFFFFF" stroke="#E2E5EA" stroke-width="9"/>
+          <path d="M79 79L105 105" stroke="#E2E5EA" stroke-width="13.5" stroke-linecap="round"/>
+          <path d="M51 26C48.8 26 47.5 27.3 46.6 29.6L32.5 69H42.2L46.5 56.5C51.2 53.5 56.5 53.2 61.5 56.2L65.2 69H74.8L59.4 29.2C58.4 26.8 56.8 26 54.2 26H51ZM48.6 49.5L53.4 35.8L58.4 49.5C55 48.2 51.6 48.3 48.6 49.5Z" fill="#5BA8DC"/>
+        </svg>
+      </div>
+
+      <!-- Título de Marca -->
+      <h1 class="font-display font-black text-3xl sm:text-5xl md:text-6xl tracking-tight leading-none mb-3">
+        <span class="text-white">ESTUDIO</span>
+        <span class="text-skybrand-400"> ADVISORS</span>
+      </h1>
+
+      <!-- Línea divisoria institucional -->
+      <div class="w-48 sm:w-72 h-1 bg-skybrand-500 mx-auto rounded-full mb-6"></div>
+
+      <!-- Propuesta de valor integral -->
+      <p class="text-lg sm:text-xl md:text-2xl font-medium text-white max-w-3xl mx-auto leading-relaxed mb-3">
+        Realizá la cotización de los daños de tu vehículo y/o propiedad para iniciar reclamos administrativos en aseguradoras y/o judiciales.
+      </p>
+      <p class="font-display font-bold text-xl sm:text-2xl text-skybrand-400 mb-6">
+        Valuación legal · Pericias · Gestión de Riesgos
+      </p>
+
+      <!-- Bloque corporativo -->
+      <div class="inline-flex flex-col sm:flex-row items-center justify-center gap-3 px-5 py-3.5 rounded-2xl bg-navy-800/90 border border-skybrand-500/30 mb-8 max-w-2xl mx-auto">
+        <div class="w-10 h-10 rounded-xl bg-skybrand-500/15 text-skybrand-400 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-briefcase text-lg"></i>
+        </div>
+        <p class="text-sm sm:text-base text-slate-200 text-center sm:text-left">
+          <strong class="text-skybrand-400">Asesoramiento</strong> a empresas, industriales, pymes, control de flotas y estudios jurídicos.
+        </p>
+      </div>
+
+      <!-- Botones Principales (CTA) -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-10">
+        <a href="#evaluador" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl font-display font-bold text-base bg-skybrand-400 text-navy-950 hover:bg-skybrand-300 transition shadow-lg shadow-skybrand-500/20">
+          <span>Consultá el costo de nuestros servicios</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <a href="https://wa.me/543812007400?text=Hola%20Estudio%20Advisors,%20necesito%20asesoramiento%20pericial." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl font-semibold text-base bg-navy-800 text-white border border-skybrand-500/40 hover:bg-navy-700 transition">
+          <i class="fa-brands fa-whatsapp text-emerald-400 text-xl"></i>
+          <span>+54 381 200 7400</span>
+        </a>
+      </div>
+
+      <!-- Certificaciones y Respaldo -->
+      <div class="pt-6 border-t border-skybrand-500/20 flex flex-col items-center gap-2">
+        <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-300">
+          <span class="inline-flex items-center gap-2">
+            <i class="fa-solid fa-certificate text-skybrand-400"></i>
+            Certificados por <strong class="text-white">CESVI Argentina</strong>
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <i class="fa-solid fa-award text-skybrand-400"></i>
+            <strong class="text-white">Asociación de Peritos Liquidadores de Siniestros y Averías</strong>
+          </span>
+        </div>
+        <p class="font-display font-bold text-xs sm:text-sm tracking-widest text-skybrand-400 uppercase mt-2">
+          TRABAJAMOS CON TODAS LAS COMPAÑÍAS ASEGURADORAS
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN INTERACTIVA 1: SELECTOR DE PERFIL ("¿CUÁL ES TU SITUACIÓN?") -->
+  <section id="perfiles" class="py-14 sm:py-20 px-4 max-w-6xl mx-auto">
+    <div class="text-center mb-10">
+      <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-skybrand-500/15 text-skybrand-400 border border-skybrand-500/30 mb-3">
+        Soluciones a Medida
+      </span>
+      <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mb-3">
+        ¿Qué tipo de respaldo necesitás hoy?
+      </h2>
+      <p class="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base">
+        Seleccioná tu perfil para ver cómo intervenimos técnicamente y qué documentación o asistencia te entregamos.
+      </p>
+    </div>
+
+    <!-- Botones Táctiles de Perfil -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8" role="tablist">
+      <button type="button" onclick="selectProfile('particular')" id="tab-particular" class="tab-active p-4 rounded-2xl border text-left transition-all duration-200 flex items-center gap-3 cursor-pointer">
+        <div class="w-10 h-10 rounded-xl bg-navy-950/20 flex items-center justify-center shrink-0 text-lg">
+          <i class="fa-solid fa-car-burst"></i>
+        </div>
+        <div>
+          <p class="font-display font-bold text-sm leading-tight">Particular / Asegurado</p>
+          <p class="text-xs opacity-85 mt-0.5">Cotización CESVI y reclamos</p>
+        </div>
+      </button>
+
+      <button type="button" onclick="selectProfile('empresa')" id="tab-empresa" class="tab-inactive p-4 rounded-2xl border text-left transition-all duration-200 flex items-center gap-3 cursor-pointer">
+        <div class="w-10 h-10 rounded-xl bg-skybrand-500/15 text-skybrand-400 flex items-center justify-center shrink-0 text-lg">
+          <i class="fa-solid fa-industry"></i>
+        </div>
+        <div>
+          <p class="font-display font-bold text-sm leading-tight">Empresas, Industrias y PyMEs</p>
+          <p class="text-xs text-slate-300 mt-0.5">Control de siniestralidad</p>
+        </div>
+      </button>
+
+      <button type="button" onclick="selectProfile('flota')" id="tab-flota" class="tab-inactive p-4 rounded-2xl border text-left transition-all duration-200 flex items-center gap-3 cursor-pointer">
+        <div class="w-10 h-10 rounded-xl bg-skybrand-500/15 text-skybrand-400 flex items-center justify-center shrink-0 text-lg">
+          <i class="fa-solid fa-truck-fast"></i>
+        </div>
+        <div>
+          <p class="font-display font-bold text-sm leading-tight">Control de Flotas</p>
+          <p class="text-xs text-slate-300 mt-0.5">Asistencia in situ en accidentes</p>
+        </div>
+      </button>
+
+      <button type="button" onclick="selectProfile('juridico')" id="tab-juridico" class="tab-inactive p-4 rounded-2xl border text-left transition-all duration-200 flex items-center gap-3 cursor-pointer">
+        <div class="w-10 h-10 rounded-xl bg-skybrand-500/15 text-skybrand-400 flex items-center justify-center shrink-0 text-lg">
+          <i class="fa-solid fa-scale-balanced"></i>
+        </div>
+        <div>
+          <p class="font-display font-bold text-sm leading-tight">Estudios Jurídicos</p>
+          <p class="text-xs text-slate-300 mt-0.5">Dictamen previo de viabilidad</p>
+        </div>
+      </button>
+    </div>
+
+    <!-- Panel Dinámico de Contenido del Perfil Seleccionado -->
+    <div id="profile-panel" class="glass-card rounded-3xl p-6 sm:p-8 shadow-2xl transition-all duration-300">
+      <!-- Contenido inyectado por JS -->
+    </div>
+  </section>
+
+  <!-- SECCIÓN INTERACTIVA 2: PROTOCOLO DE ACCIÓN IN SITU (CHECKLIST EN TIEMPO REAL) -->
+  <section id="protocolo" class="py-14 sm:py-20 px-4 bg-navy-950/70 border-y border-skybrand-500/20">
+    <div class="max-w-5xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Columna Explicativa -->
+        <div class="lg:col-span-5">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-400/30 mb-3">
+            <i class="fa-solid fa-shield-halved"></i>
+            Herramienta Rápida en Calle
+          </span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white mb-4">
+            ¿Acabás de tener un siniestro o choque con tu flota?
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-5">
+            Los primeros 20 minutos definen el resultado de un reclamo o juicio. Usá esta guía interactiva desde tu celular para no cometer errores que perjudiquen la cobertura o asuman responsabilidades indebidas.
+          </p>
+          <div class="p-4 rounded-2xl bg-navy-800 border border-skybrand-500/25 mb-6">
+            <p class="text-xs uppercase tracking-wider text-skybrand-400 font-bold mb-1">Progreso de resguardo</p>
+            <div class="flex items-center justify-between text-sm font-semibold mb-2">
+              <span id="checklist-status">0 de 5 pasos completados</span>
+              <span id="checklist-percent" class="text-skybrand-400">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-navy-950 rounded-full overflow-hidden">
+              <div id="checklist-bar" class="h-full bg-skybrand-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+          <a href="https://wa.me/543812007400?text=URGENTE%20-%20Estudio%20Advisors:%20Acaba%20de%20ocurrir%20un%20siniestro%20y%20necesito%20asistencia%20pericial%20inmediata." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl font-display font-bold text-sm sm:text-base bg-emerald-500 text-navy-950 hover:bg-emerald-400 transition shadow-lg">
+            <i class="fa-brands fa-whatsapp text-xl"></i>
+            <span>Pedir Asistencia Pericial Ahora</span>
+          </a>
+        </div>
+
+        <!-- Columna Checklist Táctil -->
+        <div class="lg:col-span-7 space-y-3">
+          <label class="checklist-item flex items-start gap-3.5 p-4 rounded-2xl bg-navy-800/90 border border-skybrand-500/20 hover:border-skybrand-400/50 cursor-pointer transition">
+            <input type="checkbox" onchange="updateChecklist()" class="mt-1 w-5 h-5 rounded accent-skybrand-400 cursor-pointer">
+            <span class="text-sm sm:text-base text-white leading-snug">
+              <strong class="text-skybrand-400 block">1. No asumir culpa ni firmar acuerdos en caliente</strong>
+              Evitá declaraciones apresuradas frente a terceros o autoridades antes de contar con asesoramiento técnico.
+            </span>
+          </label>
+
+          <label class="checklist-item flex items-start gap-3.5 p-4 rounded-2xl bg-navy-800/90 border border-skybrand-500/20 hover:border-skybrand-400/50 cursor-pointer transition">
+            <input type="checkbox" onchange="updateChecklist()" class="mt-1 w-5 h-5 rounded accent-skybrand-400 cursor-pointer">
+            <span class="text-sm sm:text-base text-white leading-snug">
+              <strong class="text-skybrand-400 block">2. Fotografiar posición final sin mover los vehículos</strong>
+              Sacá fotos panorámicas (mostrando calzada, señales, semáforos y huellas de frenado) y fotos de detalle de los impactos.
+            </span>
+          </label>
+
+          <label class="checklist-item flex items-start gap-3.5 p-4 rounded-2xl bg-navy-800/90 border border-skybrand-500/20 hover:border-skybrand-400/50 cursor-pointer transition">
+            <input type="checkbox" onchange="updateChecklist()" class="mt-1 w-5 h-5 rounded accent-skybrand-400 cursor-pointer">
+            <span class="text-sm sm:text-base text-white leading-snug">
+              <strong class="text-skybrand-400 block">3. Registrar documentación completa del tercero</strong>
+              Foto legible de DNI, licencia de conducir, cédula del vehículo, póliza vigente y teléfono de contacto.
+            </span>
+          </label>
+
+          <label class="checklist-item flex items-start gap-3.5 p-4 rounded-2xl bg-navy-800/90 border border-skybrand-500/20 hover:border-skybrand-400/50 cursor-pointer transition">
+            <input type="checkbox" onchange="updateChecklist()" class="mt-1 w-5 h-5 rounded accent-skybrand-400 cursor-pointer">
+            <span class="text-sm sm:text-base text-white leading-snug">
+              <strong class="text-skybrand-400 block">4. Identificar testigos presenciales y cámaras cercanas</strong>
+              Anotá nombre y teléfono de testigos y verificá si hay domos policiales o cámaras de comercios en la esquina.
+            </span>
+          </label>
+
+          <label class="checklist-item flex items-start gap-3.5 p-4 rounded-2xl bg-navy-800/90 border border-skybrand-500/20 hover:border-skybrand-400/50 cursor-pointer transition">
+            <input type="checkbox" onchange="updateChecklist()" class="mt-1 w-5 h-5 rounded accent-skybrand-400 cursor-pointer">
+            <span class="text-sm sm:text-base text-white leading-snug">
+              <strong class="text-skybrand-400 block">5. Consultar antes de redactar la denuncia administrativa</strong>
+              Una denuncia mal redactada puede generar rechazo de cobertura. Te asesoramos sobre qué y cómo declarar.
+            </span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN INTERACTIVA 3: EVALUADOR RÁPIDO Y COTIZADOR DE SERVICIOS -->
+  <section id="evaluador" class="py-14 sm:py-20 px-4 max-w-4xl mx-auto">
+    <div class="text-center mb-10">
+      <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-skybrand-500/15 text-skybrand-400 border border-skybrand-500/30 mb-3">
+        Pre-Diagnóstico Online
+      </span>
+      <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mb-3">
+        Solicitá tu Evaluación o Presupuesto
+      </h2>
+      <p class="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base">
+        Completá estos datos básicos para preparar tu consulta técnica y enviarla directo a nuestro equipo por WhatsApp o correo electrónico.
+      </p>
+    </div>
+
+    <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-2xl">
+      <form id="quote-form" onsubmit="generateSummary(event)" class="space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <!-- Tipo de Solicitante -->
+          <div>
+            <label for="solicitante" class="block text-xs font-bold uppercase tracking-wider text-skybrand-400 mb-2">
+              1. ¿Quién realiza la consulta?
+            </label>
+            <select id="solicitante" required class="w-full px-4 py-3.5 rounded-xl bg-navy-950 border border-skybrand-500/30 text-white text-sm focus:outline-none focus:border-skybrand-400">
+              <option value="Particular / Asegurado">Particular / Asegurado</option>
+              <option value="Empresa / Industria / PyME">Empresa / Industria / PyME</option>
+              <option value="Empresa de Transporte / Flota">Empresa de Transporte / Flota</option>
+              <option value="Estudio Jurídico / Abogado">Estudio Jurídico / Abogado</option>
+              <option value="Compañía Aseguradora / ART">Compañía Aseguradora / ART</option>
+            </select>
+          </div>
+
+          <!-- Servicio Requerido -->
+          <div>
+            <label for="servicio" class="block text-xs font-bold uppercase tracking-wider text-skybrand-400 mb-2">
+              2. Servicio o gestión necesaria
+            </label>
+            <select id="servicio" required class="w-full px-4 py-3.5 rounded-xl bg-navy-950 border border-skybrand-500/30 text-white text-sm focus:outline-none focus:border-skybrand-400">
+              <option value="Cotización de daños / Valuación legal (CESVI)">Cotización de daños / Valuación legal (CESVI)</option>
+              <option value="Asistencia presencial por accidente / Control de flota">Asistencia presencial por accidente / Control de flota</option>
+              <option value="Dictamen técnico de viabilidad judicial (Automotor / ART)">Dictamen técnico de viabilidad judicial (Automotor / ART)</option>
+              <option value="Asesoramiento preventivo y control de siniestralidad">Asesoramiento preventivo y control de siniestralidad</option>
+              <option value="Inspección previa / Liquidación de siniestros">Inspección previa / Liquidación de siniestros</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <!-- Nombre o Razón Social -->
+          <div>
+            <label for="nombre" class="block text-xs font-bold uppercase tracking-wider text-skybrand-400 mb-2">
+              3. Nombre o Empresa / Estudio
+            </label>
+            <input type="text" id="nombre" required placeholder="Ej: Juan Pérez / Transporte Norte" class="w-full px-4 py-3.5 rounded-xl bg-navy-950 border border-skybrand-500/30 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-skybrand-400">
+          </div>
+
+          <!-- Teléfono / Contacto -->
+          <div>
+            <label for="contactoCliente" class="block text-xs font-bold uppercase tracking-wider text-skybrand-400 mb-2">
+              4. Teléfono / Contacto
+            </label>
+            <input type="tel" id="contactoCliente" required placeholder="Ej: 381 555 1234" class="w-full px-4 py-3.5 rounded-xl bg-navy-950 border border-skybrand-500/30 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-skybrand-400">
+          </div>
+
+          <!-- Localidad / Provincia -->
+          <div>
+            <label for="ubicacion" class="block text-xs font-bold uppercase tracking-wider text-skybrand-400 mb-2">
+              5. Localidad / Provincia
+            </label>
+            <input type="text" id="ubicacion" value="Banda del Río Salí / Tucumán" required class="w-full px-4 py-3.5 rounded-xl bg-navy-950 border border-skybrand-500/30 text-white text-sm focus:outline-none focus:border-skybrand-400">
+          </div>
+        </div>
+
+        <!-- Detalle breve -->
+        <div>
+          <label for="detalle" class="block text-xs font-bold uppercase tracking-wider text-skybrand-400 mb-2">
+            6. Breve detalle del caso (opcional)
+          </label>
+          <textarea id="detalle" rows="3" placeholder="Contanos brevemente qué ocurrió, tipo de vehículo o bien afectado, o qué documentación necesitás..." class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-skybrand-500/30 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-skybrand-400"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-4 px-6 rounded-2xl font-display font-bold text-base bg-skybrand-400 text-navy-950 hover:bg-skybrand-300 transition shadow-lg cursor-pointer">
+          Generar Solicitud de Evaluación
+        </button>
+      </form>
+
+      <!-- Resultado Interactivo Listo para Enviar -->
+      <div id="summary-box" class="hidden mt-6 pt-6 border-t border-skybrand-500/30">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-display font-bold text-base sm:text-lg text-skybrand-400">
+            <i class="fa-solid fa-file-circle-check mr-1.5"></i> Resumen listo para enviar
+          </h3>
+          <button type="button" onclick="copySummaryText()" class="text-xs px-3 py-1.5 rounded-lg bg-navy-950 text-slate-300 hover:text-white border border-skybrand-500/30 transition cursor-pointer">
+            <i class="fa-regular fa-copy mr-1"></i> <span id="copy-label">Copiar texto</span>
+          </button>
+        </div>
+
+        <pre id="summary-text" class="whitespace-pre-wrap font-sans text-xs sm:text-sm bg-navy-950/90 p-4 rounded-2xl border border-skybrand-500/20 text-slate-200 mb-4 leading-relaxed"></pre>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a id="wa-send-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl font-display font-bold text-sm bg-emerald-500 text-navy-950 hover:bg-emerald-400 transition">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            <span>Enviar por WhatsApp</span>
+          </a>
+          <a id="email-send-btn" href="#" class="inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl font-display font-bold text-sm bg-skybrand-500 text-navy-950 hover:bg-skybrand-400 transition">
+            <i class="fa-solid fa-envelope text-base"></i>
+            <span>Enviar por Email</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER INSTITUCIONAL -->
+  <footer id="contacto" class="bg-navy-950 border-t border-skybrand-500/25 pt-12 pb-24 sm:pb-12 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-skybrand-500/15">
+        <!-- Columna Marca + Redes Sociales -->
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <svg class="w-10 h-10 shrink-0" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="52" cy="52" r="36" fill="#FFFFFF" stroke="#E2E5EA" stroke-width="9"/>
+              <path d="M79 79L104 104" stroke="#E2E5EA" stroke-width="13" stroke-linecap="round"/>
+              <path d="M51 26C48.8 26 47.5 27.3 46.6 29.6L32.5 69H42.2L46.5 56.5C51.2 53.5 56.5 53.2 61.5 56.2L65.2 69H74.8L59.4 29.2C58.4 26.8 56.8 26 54.2 26H51ZM48.6 49.5L53.4 35.8L58.4 49.5C55 48.2 51.6 48.3 48.6 49.5Z" fill="#5BA8DC"/>
+            </svg>
+            <div>
+              <span class="font-display font-black text-lg text-white">ESTUDIO</span>
+              <span class="font-display font-black text-lg text-skybrand-400"> ADVISORS</span>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+            Pericias técnicas, liquidación de siniestros, valuación legal CESVI y consultoría preventiva para empresas, flotas, particulares y estudios jurídicos.
+          </p>
+
+          <!-- Botones Oficiales de Redes Sociales -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a href="https://www.facebook.com/share/1ANcdp7Zpb/" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Estudio Advisors" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-navy-800 border border-skybrand-500/30 text-slate-200 hover:bg-skybrand-500 hover:text-navy-950 hover:border-skybrand-400 transition text-xs font-semibold">
+              <i class="fa-brands fa-facebook-f text-sm"></i>
+              <span>Facebook</span>
+            </a>
+            <a href="https://www.instagram.com/advisorsestudio?evlk=YWlkcDg0Nnppb3Z1" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Estudio Advisors" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-navy-800 border border-skybrand-500/30 text-slate-200 hover:bg-skybrand-500 hover:text-navy-950 hover:border-skybrand-400 transition text-xs font-semibold">
+              <i class="fa-brands fa-instagram text-sm"></i>
+              <span>Instagram</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Columna Contacto Directo -->
+        <div class="space-y-2.5 text-sm">
+          <h3 class="font-display font-bold text-skybrand-400 uppercase tracking-wider text-xs mb-3">Canales Oficiales</h3>
+          <p class="flex items-start gap-2.5 text-slate-200">
+            <i class="fa-solid fa-location-dot text-skybrand-400 mt-1"></i>
+            <span>Antártida Argentina 265 - Banda del Río Salí - Tucumán (Cobertura provincial y nacional)</span>
+          </p>
+          <p class="flex items-center gap-2.5 text-slate-200">
+            <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
+            <a href="https://wa.me/543812007400" target="_blank" rel="noopener noreferrer" class="hover:text-skybrand-400 transition font-semibold">+54 381 200 7400</a>
+          </p>
+          <p class="flex items-center gap-2.5 text-slate-200">
+            <i class="fa-solid fa-envelope text-skybrand-400"></i>
+            <a href="mailto:estudioadvisors@gmail.com" class="hover:text-skybrand-400 transition">estudioadvisors@gmail.com</a>
+          </p>
+        </div>
+
+        <!-- Columna Respaldo -->
+        <div class="text-sm">
+          <h3 class="font-display font-bold text-skybrand-400 uppercase tracking-wider text-xs mb-3">Acreditación y Alcance</h3>
+          <ul class="space-y-2 text-slate-300 text-xs sm:text-sm">
+            <li><i class="fa-solid fa-check text-skybrand-400 mr-2"></i>Certificación CESVI Argentina</li>
+            <li><i class="fa-solid fa-check text-skybrand-400 mr-2"></i>Asociación de Peritos Liquidadores de Siniestros y Averías</li>
+            <li><i class="fa-solid fa-check text-skybrand-400 mr-2"></i>Informes técnicos con respaldo probatorio</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 text-center">
+        <p class="font-display font-bold text-xs sm:text-sm tracking-widest text-skybrand-400 uppercase mb-2">
+          TRABAJAMOS CON TODAS LAS COMPAÑÍAS ASEGURADORAS
+        </p>
+        <p class="text-xs text-slate-400">
+          © 2026 Estudio Advisors · Todos los derechos reservados.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE WHATSAPP -->
+  <a href="https://wa.me/543812007400?text=Hola%20Estudio%20Advisors,%20quisiera%20realizar%20una%20consulta." target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp" class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-emerald-500 text-navy-950 flex items-center justify-center shadow-xl shadow-emerald-500/30 hover:scale-105 hover:bg-emerald-400 transition">
+    <i class="fa-brands fa-whatsapp text-3xl"></i>
+  </a>
+
+  <!-- LÓGICA INTERACTIVA -->
+  <script>
+    const profilesData = {
+      particular: {
+        badge: 'Particular / Asegurado',
+        title: 'Valuación Legal y Cotización Técnica de Daños',
+        description: 'Si sufriste un choque o daño en tu vehículo o propiedad, elaboramos el informe técnico y la valuación real de reparación para respaldar tu reclamo administrativo ante aseguradoras o en instancia judicial.',
+        items: [
+          'Cotización precisa de daños mediante sistema CESVI Argentina y valores reales de mercado.',
+          'Relevamiento fotográfico técnico y constatación de daños ocultos o estructurales.',
+          'Informe de valuación legal listo para presentar ante compañías aseguradoras o mediaciones.',
+          'Asesoramiento sobre documentación exigible y pasos correctos para evitar quitas injustificadas.'
+        ],
+        waText: 'Hola Estudio Advisors, soy particular y necesito cotizar daños / valuación legal para un reclamo.'
+      },
+      empresa: {
+        badge: 'Empresas, Industrias y PyMEs',
+        title: 'Gestión Preventiva y Reducción de Alta Siniestralidad',
+        description: 'Acompañamos a empresas y PyMEs para ordenar la gestión de riesgos laborales (ART) y patrimoniales: definimos protocolos de seguridad y asesoramos sobre cuándo y cómo denunciar cada evento.',
+        items: [
+          'Asesoramiento estratégico sobre qué, cómo y cuándo denunciar siniestros ante ART o aseguradoras.',
+          'Auditoría preventiva e inspecciones previas de riesgos asegurables en plantas, depósitos y comercios.',
+          'Diseño de medidas internas de seguridad operativa para reducir índices de siniestralidad y costos de póliza.',
+          'Verificación de coherencia de hechos, recorridos in itinere y control documental.'
+        ],
+        waText: 'Hola Estudio Advisors, nos comunicamos desde una empresa/PyME por asesoramiento preventivo y gestión de siniestros.'
+      },
+      flota: {
+        badge: 'Control de Flotas y Transporte',
+        title: 'Asistencia Pericial In Situ en Accidentes Viales',
+        description: 'Ante un siniestro de cualquier unidad de tu flota, intervenimos de forma presencial en el lugar del hecho para proteger el patrimonio de la empresa y asegurar la prueba técnica desde el primer minuto.',
+        items: [
+          'Asistencia presencial inmediata en el lugar del accidente para contener y guiar al conductor.',
+          'Resguardo probatorio: evita que el chofer firme o declare hechos que asuman responsabilidades indebidas.',
+          'Inspección ocular de calzada, trayectorias, daños y recolección de datos de terceros y testigos.',
+          'Entrega de informe pericial inmediato de la unidad siniestrada para defensa administrativa o judicial.'
+        ],
+        waText: 'Hola Estudio Advisors, consulto por el servicio de asistencia in situ y control pericial para flota de vehículos.'
+      },
+      juridico: {
+        badge: 'Estudios Jurídicos y Abogados',
+        title: 'Dictamen Técnico Previo de Viabilidad Probatoria',
+        description: 'Brindamos soporte pericial objetivo a estudios jurídicos antes de iniciar demandas por accidentes de tránsito o riesgos del trabajo (ART), permitiendo evaluar con certeza si el caso tiene sustento técnico.',
+        items: [
+          'Análisis accidentológico y mecánico del hecho para determinar viabilidad real antes de litigar.',
+          'Cuantificación técnica de daños materiales y valuación respaldada con criterios CESVI.',
+          'Detección temprana de inconsistencias probatorias entre el relato, las lesiones y los daños.',
+          'Elaboración de puntos de pericia y asesoramiento técnico especializado durante el proceso.'
+        ],
+        waText: 'Hola Estudio Advisors, somos un estudio jurídico y queremos consultar por un dictamen técnico de viabilidad.'
+      }
+    };
+
+    function selectProfile(key) {
+      const data = profilesData[key];
+      if (!data) return;
+
+      ['particular', 'empresa', 'flota', 'juridico'].forEach(tabKey => {
+        const btn = document.getElementById('tab-' + tabKey);
+        if (tabKey === key) {
+          btn.className = 'tab-active p-4 rounded-2xl border text-left transition-all duration-200 flex items-center gap-3 cursor-pointer';
+        } else {
+          btn.className = 'tab-inactive p-4 rounded-2xl border text-left transition-all duration-200 flex items-center gap-3 cursor-pointer';
+        }
+      });
+
+      const panel = document.getElementById('profile-panel');
+      const itemsHtml = data.items.map(item => `
+        <li class="flex items-start gap-3 text-sm sm:text-base text-slate-200">
+          <span class="w-6 h-6 rounded-full bg-skybrand-500/20 text-skybrand-400 flex items-center justify-center shrink-0 mt-0.5 text-xs">
+            <i class="fa-solid fa-check"></i>
+          </span>
+          <span>${item}</span>
+        </li>
+      `).join('');
+
+      panel.innerHTML = `
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="flex-1">
+            <span class="inline-block px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-skybrand-500/15 text-skybrand-400 mb-2">
+              ${data.badge}
+            </span>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white mb-3">
+              ${data.title}
+            </h3>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-5">
+              ${data.description}
+            </p>
+            <ul class="space-y-3 mb-6">
+              ${itemsHtml}
+            </ul>
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="https://wa.me/543812007400?text=${encodeURIComponent(data.waText)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl font-display font-bold text-sm bg-skybrand-400 text-navy-950 hover:bg-skybrand-300 transition">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>Consultar por este servicio</span>
+              </a>
+              <a href="#evaluador" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl font-semibold text-sm bg-navy-950 text-slate-200 border border-skybrand-500/30 hover:border-skybrand-400 transition">
+                <span>Completar formulario</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateChecklist() {
+      const checkboxes = document.querySelectorAll('#protocolo input[type="checkbox"]');
+      const total = checkboxes.length;
+      let checked = 0;
+      checkboxes.forEach(cb => { if (cb.checked) checked++; });
+
+      const pct = Math.round((checked / total) * 100);
+      document.getElementById('checklist-status').textContent = `${checked} de ${total} pasos completados`;
+      document.getElementById('checklist-percent').textContent = `${pct}%`;
+      document.getElementById('checklist-bar').style.width = `${pct}%`;
+    }
+
+    function generateSummary(event) {
+      event.preventDefault();
+      const solicitante = document.getElementById('solicitante').value;
+      const servicio = document.getElementById('servicio').value;
+      const nombre = document.getElementById('nombre').value.trim();
+      const contactoCliente = document.getElementById('contactoCliente').value.trim();
+      const ubicacion = document.getElementById('ubicacion').value.trim();
+      const detalle = document.getElementById('detalle').value.trim();
+
+      const mensaje =
+`Hola ESTUDIO ADVISORS, solicito evaluación / presupuesto:
+• Solicitante: ${solicitante}
+• Nombre / Entidad: ${nombre}
+• Teléfono / Contacto: ${contactoCliente}
+• Servicio: ${servicio}
+• Ubicación: ${ubicacion}${detalle ? `\n• Detalle del caso: ${detalle}` : ''}`;
+
+      document.getElementById('summary-text').textContent = mensaje;
+      document.getElementById('wa-send-btn').href = `https://wa.me/543812007400?text=${encodeURIComponent(mensaje)}`;
+
+      const subject = `Consulta Técnica - ${servicio} (${nombre})`;
+      document.getElementById('email-send-btn').href = `mailto:estudioadvisors@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mensaje)}`;
+
+      const box = document.getElementById('summary-box');
+      box.classList.remove('hidden');
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function copySummaryText() {
+      const text = document.getElementById('summary-text').textContent;
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const label = document.getElementById('copy-label');
+      label.textContent = '¡Copiado!';
+      setTimeout(() => { label.textContent = 'Copiar texto'; }, 2000);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      selectProfile('particular');
+    });
+  </script>
+</body>
+</html>
