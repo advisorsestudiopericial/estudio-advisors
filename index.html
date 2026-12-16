@@ -509,14 +509,6 @@
         <p class="text-xs text-slate-400">
           © 2026 Estudio Advisors · Todos los derechos reservados.
         </p>
-        <!-- Contador discreto de visitas reales -->
-        <div class="mt-3 flex justify-center">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] bg-navy-900/90 text-slate-400 border border-skybrand-500/15">
-            <i class="fa-regular fa-eye text-skybrand-400/80"></i>
-            <span>Visitas:</span>
-            <strong id="visit-counter" class="text-slate-300 font-semibold">—</strong>
-          </span>
-        </div>
       </div>
     </div>
   </footer>
@@ -685,25 +677,11 @@
       setTimeout(() => { label.textContent = 'Copiar texto'; }, 2000);
     }
 
-    async function loadRealVisitCounter() {
-      const counterEl = document.getElementById('visit-counter');
-      if (!counterEl) return;
-      try {
-        const res = await fetch('https://api.counterapi.dev/v1/estudio-advisors-web/visitas/up');
-        if (!res.ok) throw new Error('Network error');
-        const data = await res.json();
-        if (typeof data.count === 'number') {
-          counterEl.textContent = data.count.toLocaleString('es-AR');
-        }
-      } catch (e) {
-        counterEl.textContent = '—';
-      }
-    }
-
     document.addEventListener('DOMContentLoaded', () => {
       selectProfile('particular');
-      loadRealVisitCounter();
     });
   </script>
+  <!-- Vercel Web Analytics (se activa desde el panel de tu proyecto en Vercel) -->
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
