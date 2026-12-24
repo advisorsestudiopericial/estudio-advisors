@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://estudio-advisors.vercel.app/sitemap.xml
